@@ -1,0 +1,4 @@
+[core]
+    remote = origin
+['remote "origin"']
+    url = /content/dvc-storage/mlops-labs1

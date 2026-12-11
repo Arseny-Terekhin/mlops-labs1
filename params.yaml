@@ -1,0 +1,25 @@
+ingest:
+  source: data/external/adult.data
+  fraction: 0.5
+  seed: 42
+
+data:
+  raw: data/raw/adult.csv
+  target: income
+  drop: [fnlwgt, education]
+  test_size: 0.2
+  split: random
+
+featurize:
+  log_capital: true
+
+train:
+  model: gradient_boosting
+  n_estimators: 300
+  max_depth: 3
+  min_samples_leaf: 5
+  learning_rate: 0.1
+  seed: 42
+
+evaluate:
+  min_roc_auc: 0.80
