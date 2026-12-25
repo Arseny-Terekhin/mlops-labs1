@@ -1,44 +1,42 @@
 schema: '2.0'
 stages:
   prepare:
-    cmd: python -m src.prepare
+    cmd: python -m src.data prepare
     deps:
-    - path: data/raw/adult.csv
+    - path: data/raw/adult.data
       hash: md5
-      md5: 871213bd54f43427576a00b6c783955e
-      size: 3518606
-    - path: src/prepare.py
+      md5: 5d7c39d7b8804f071cdd1f2a7c460872
+      size: 3974305
+    - path: src/data.py
       hash: md5
-      md5: d5af351998d2c97fbc4b604a0ebab980
-      size: 2837
+      md5: dbbd963ac8e9fc72a75dafe40876b337
+      size: 4455
     - path: src/schema.py
       hash: md5
-      md5: 81c65d9fa98842e46a65fd8706dda569
-      size: 2611
-    - path: src/utils.py
-      hash: md5
-      md5: aa61386da693fc8e747038e00113ae09
-      size: 919
+      md5: 82532bb7d6e87bc0ce6b8702cca8f922
+      size: 2417
     params:
       params.yaml:
         data:
-          raw: data/raw/adult.csv
+          url: 
+            https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
+          backup_url: https://archive.ics.uci.edu/static/public/2/adult.zip
+          raw: data/raw/adult.data
           target: income
           drop:
           - fnlwgt
           - education
           test_size: 0.2
-          split: random
         train.seed: 42
     outs:
-    - path: data/processed/test.csv
+    - path: data/features/test.csv
       hash: md5
-      md5: cef79baeac4488a03079c0c2b34e4403
-      size: 683756
-    - path: data/processed/train.csv
+      md5: fa8c4bae2795c2d54e2665fa42f395d1
+      size: 643593
+    - path: data/features/train.csv
       hash: md5
-      md5: 37824947cad0e6f2e576e61d1b4093cf
-      size: 2735641
+      md5: 86fdc2494608e07b1350a179c67ad27b
+      size: 2574473
   featurize:
     cmd: python -m src.featurize
     deps:
@@ -76,54 +74,62 @@ stages:
       md5: 985954c72ef3d9825f598c1b2577cf79
       size: 5008536
   train:
-    cmd: python -m src.train
+    cmd: python -m src.stages train
     deps:
     - path: data/features/train.csv
       hash: md5
-      md5: 985954c72ef3d9825f598c1b2577cf79
-      size: 5008536
-    - path: src/train.py
+      md5: 86fdc2494608e07b1350a179c67ad27b
+      size: 2574473
+    - path: src/data.py
       hash: md5
-      md5: 040477583650d8d3c8be3288a8245027
-      size: 1838
-    - path: src/utils.py
+      md5: dbbd963ac8e9fc72a75dafe40876b337
+      size: 4455
+    - path: src/stages.py
       hash: md5
-      md5: aa61386da693fc8e747038e00113ae09
-      size: 919
+      md5: 6153d0b6855ef78c3b11b7c77578530d
+      size: 4194
+    - path: src/tracking.py
+      hash: md5
+      md5: 34313ba08c597ac232b91d1ab474ab00
+      size: 1961
     params:
       params.yaml:
         data.target: income
         train:
           model: gradient_boosting
-          n_estimators: 300
-          max_depth: 3
-          min_samples_leaf: 5
+          n_estimators: 500
+          max_depth: 4
+          min_samples_leaf: 2
           learning_rate: 0.1
           seed: 42
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: 354d627c52e81f341acbf8c3b1718c31
-      size: 768664
+      md5: 8dcc709642fb6a67aa71f9bc433067f5
+      size: 1742923
   evaluate:
-    cmd: python -m src.evaluate
+    cmd: python -m src.stages evaluate
     deps:
     - path: data/features/test.csv
       hash: md5
-      md5: 8b2abfb253e0c3865bf6c4f135e25cdf
-      size: 1253970
+      md5: fa8c4bae2795c2d54e2665fa42f395d1
+      size: 643593
     - path: models/model.joblib
       hash: md5
-      md5: 354d627c52e81f341acbf8c3b1718c31
-      size: 768664
-    - path: src/evaluate.py
+      md5: 8dcc709642fb6a67aa71f9bc433067f5
+      size: 1742923
+    - path: src/data.py
       hash: md5
-      md5: 8c670758faa8e4efd4ca6dedf9936a94
-      size: 1659
-    - path: src/utils.py
+      md5: dbbd963ac8e9fc72a75dafe40876b337
+      size: 4455
+    - path: src/stages.py
       hash: md5
-      md5: aa61386da693fc8e747038e00113ae09
-      size: 919
+      md5: 6153d0b6855ef78c3b11b7c77578530d
+      size: 4194
+    - path: src/tracking.py
+      hash: md5
+      md5: 34313ba08c597ac232b91d1ab474ab00
+      size: 1961
     params:
       params.yaml:
         data.target: income
@@ -132,9 +138,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 7bb2623a3a5a0691facc30b005088922
-      size: 80
-    - path: reports/plots/roc.csv
-      hash: md5
-      md5: 678ab749f2b9e281efe637f36bd68cd0
-      size: 21982
+      md5: 8c6d10e5699d57875726070afa4402a8
+      size: 123

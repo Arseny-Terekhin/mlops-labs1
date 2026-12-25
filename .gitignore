@@ -4,4 +4,12 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .ipynb_checkpoints/
-data/external/
+mlflow.db
+mlruns/
+data/raw/adult.data
+data/raw/sample_batch.csv
+data/features/
+models/
+reports/predictions.csv
+reports/run_id.txt
+reports/model_uri.txt
