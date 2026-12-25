@@ -30,7 +30,7 @@ def good_frame() -> pd.DataFrame:
 
 
 def test_valid_frame_passes() -> None:
-    assert len(validate_raw(good_frame())) == 2
+    assert len(validate_raw(good_frame())) == 999
 
 
 def test_age_out_of_range_is_rejected() -> None:
