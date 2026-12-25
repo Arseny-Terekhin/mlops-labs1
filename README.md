@@ -1,3 +1,5 @@
+<img width="1293" height="546" alt="image" src="https://github.com/user-attachments/assets/c54869a0-51e8-4d2f-8ed0-f124013727d3" />
+
 # ЛР1. Воспроизводимый проект: данные и пайплайн
 
 Вариант 3 — Adult / Census Income (UCI): бинарная классификация, доход выше 50K (`income`).
